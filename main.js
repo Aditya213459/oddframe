@@ -2,10 +2,11 @@
 const WHATSAPP='919329083328';
 const $=s=>document.querySelector(s),intro=$('#intro'),v=intro.querySelector('video'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let t;const end=()=>{clearTimeout(t);intro.classList.add('out');v.pause()};
-function play(short){intro.classList.remove('out');v.currentTime=short?5.5:0;v.play().catch(end);clearTimeout(t);t=setTimeout(end,short?4000:11000)}
+function play(short){if(!v.getAttribute('src'))v.src=v.dataset.src;intro.classList.remove('out');v.currentTime=short?5.5:0;v.play().catch(end);clearTimeout(t);t=setTimeout(end,short?4000:11000)}
 v.onended=()=>setTimeout(end,300);v.onerror=end;$('#skip').onclick=end;$('#replay').onclick=()=>play();
+document.querySelector(".jump").addEventListener("click",end);
 let seen;try{seen=localStorage.of2;localStorage.of2=1}catch(e){}
-(calm||location.hash)?end():play(!!seen);
+(calm||navigator.connection?.saveData||location.hash)?end():play(!!seen);
 $('#yr').textContent=new Date().getFullYear();
 const tick=()=>$('#clock').textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,15000);
 const say=$('#say');say.innerHTML=say.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
@@ -25,11 +26,11 @@ $('#kds').onclick=e=>{const n=e.target.dataset.n;if(n){orders[n].s++;draw()}};
 $('#reset').onclick=()=>{cart=[];orders=[];draw()};draw();
 const mo=$('#mo'),mb=$('#mb');
 function menu(open){mo.classList.toggle('open',open);mb.textContent=open?'Close ✕':'Menu';mb.setAttribute('aria-expanded',open);
-document.body.classList.toggle('mopen',open);document.querySelectorAll('body>section,body>footer').forEach(e=>e.inert=open)}
+document.body.classList.toggle('mopen',open);document.querySelectorAll('body>main,body>footer').forEach(e=>e.inert=open)}
 mb.onclick=()=>menu(!mo.classList.contains('open'));
 mo.onclick=e=>{if(e.target.closest('a'))menu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mo.classList.contains('open')){menu(false);mb.focus()}});
-const blocks=[...document.querySelectorAll('body>section .b')];
+const blocks=[...document.querySelectorAll('body>main .b')];
 blocks.forEach(b=>b.addEventListener('pointerdown',()=>{b.classList.remove('jolt');void b.offsetWidth;b.classList.add('jolt')}));
 document.querySelectorAll('.shot').forEach(x=>x.insertAdjacentHTML('beforeend','<i></i><i></i>'));
 new IntersectionObserver(([e])=>$('#wa').classList.toggle('off',e.isIntersecting)).observe($('#contact'));
@@ -38,8 +39,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('
 document.querySelectorAll('.b,.shot').forEach(e=>io.observe(e));
 let wait=false;const bar=$('#prog');
 function move(){wait=false;bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
-return;const list=[...seenNow].filter(e=>e.classList.contains('b')&&!e.closest('#mo'));
-const tops=list.map(e=>e.getBoundingClientRect().top);
-list.forEach((e,i)=>e.style.translate=`${((tops[i]/innerHeight-.5)*(blocks.indexOf(e)%2?-6:6)).toFixed(2)}vw 0`)}
+}
 addEventListener('scroll',()=>{if(!wait){wait=true;requestAnimationFrame(move)}},{passive:true});
 $('#copy').onclick=e=>navigator.clipboard?.writeText('bhargavgmaditya@gmail.com').then(()=>e.target.textContent='Email copied').catch(()=>e.target.textContent='Copy failed');

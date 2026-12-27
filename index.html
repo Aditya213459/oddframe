@@ -45,7 +45,7 @@ nav a:hover,.btn:hover,button:hover{transform:none}button:active,.btn:active{tra
 input,select,textarea{width:100%;font:inherit;background:transparent;color:inherit;border:0;border-bottom:2px solid;padding:10px 0;margin-bottom:16px}
 #intro{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity 1s .2s,visibility 0s 1.2s}
 #intro video{width:100%;max-height:100%;aspect-ratio:16/9;transition:transform 1.2s cubic-bezier(.7,0,.2,1);transform-origin:22.4% 50%}
-#intro.out{opacity:0;visibility:hidden}#intro.out video{transform:scale(14)}
+#intro.out{pointer-events:none;opacity:0;visibility:hidden}#intro.out video{transform:scale(14)}
 #skip{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
 
 body,.paper{background:var(--o);background-image:none}
@@ -111,18 +111,18 @@ nav #brand{color:var(--w)}#prog{background:var(--o)}
 #mo .b:before,#mo .b:after{animation:none!important}
 #mo a{translate:none;transform:translateX(-40px);transition:transform .3s ease-out}
 #mo.open a{translate:none;transform:none;transition-delay:calc(var(--i)*35ms)}
-.mopen{overflow:hidden}.mopen>section,.mopen>footer{visibility:hidden}.mopen #wa{display:none}
+.mopen{overflow:hidden}.mopen>main,.mopen>footer{visibility:hidden}.mopen #wa{display:none}
 #work.paper,#about.paper{background-color:var(--w);background-image:radial-gradient(#0002 1.2px,transparent 1.6px);background-size:11px 11px}
 .hero .bar{display:block;opacity:.9;filter:invert(1)}
 .proj{border-top:2px solid;padding:44px 0}.proj h3{margin-bottom:12px}.proj ul{padding-left:20px}
 .tags{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.tags span{background:var(--o);padding:2px 12px;font-weight:700;transform:rotate(-2deg)}
 .shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 26px}
 .shots img{width:min(68vw,280px);height:auto;flex:none;scroll-snap-align:center;border:6px solid var(--k);box-shadow:9px 9px 0 var(--o);transform:rotate(-1.5deg)}.shots img:nth-child(even){transform:rotate(1.5deg)}
-</style><noscript><style>#intro,#form,#replay,#mb{display:none!important}</style></noscript></head><body>
-<div id="intro"><video muted playsinline preload="metadata" src="media/intro.mp4"></video><button id="skip">Skip intro</button></div>
+</style><noscript><style>#intro,#form,#replay,#mb{display:none!important}</style><style>#say span{opacity:1}</style></noscript><link rel="icon" href="mark.svg" type="image/svg+xml"></head><body><a class="jump" href="#content">Skip to content</a>
+<div id="intro" class="out"><video muted playsinline preload="none" data-src="media/intro.mp4"></video><button id="skip">Skip intro</button></div>
 <div id="prog"></div><a id="wa" href="https://wa.me/919329083328" target="_blank" rel="noopener noreferrer">WhatsApp</a><nav><a id="brand" href="#home">ODDFRAME.</a><button id="mb" aria-expanded="false" aria-controls="mo">Menu</button></nav><div id="mo" role="dialog" aria-label="Menu"><a href="#about" style="--i:0"><span class="b" style="--x:6vw">About ⊕</span></a><a href="#work" style="--i:1"><span class="b" style="--x:30vw">Works ⊕</span></a><a href="#services" style="--i:2"><span class="b" style="--x:5vw">Services ⊕</span></a><a href="#contact" style="--i:3"><span class="b" style="--x:16vw">Contact ⊕</span></a><a href="https://github.com/Aditya213459" target="_blank" rel="noopener noreferrer" style="--i:4"><span class="b" style="--x:22vw">GitHub ↗</span></a><a href="#contact" style="--i:5;margin-top:24px"><span class="b" style="--bg:var(--w);--x:10vw">Start the</span><span class="b" style="--bg:var(--w);--x:4vw">project ↘</span></a></div>
 
-<section class="hero paper" id="home">
+<main id="content" tabindex="-1"><section class="hero paper" id="home">
 <svg id="frame" viewBox="0 0 276 240" role="img" aria-label="Draggable split orange frame"><path d="M33 0H276V81L226 94V51H83V126L33 139Z"/><path d="M0 157L51 144V190H194V112L244 99V240H0Z"/></svg>
 <div class="side mono">Raipur, India. <span id="clock"></span> IST. Design, development, automation.</div>
 <h1><span class="b" style="--x:8vw">Good</span><span class="b" style="--x:28vw;--l:2.4em">things</span><span class="b" style="--x:4vw;--r:2em">happen</span><span class="b" style="--x:18vw">outside</span><span class="b" style="--l:.6em">the frame.</span></h1>
@@ -160,5 +160,5 @@ nav #brand{color:var(--w)}#prog{background:var(--o)}
 <p>Preview here first. Opening WhatsApp or email shares the draft with that app. Leave out passwords and payment details.</p>
 <label><input type="checkbox" required>I’m 18 or older and agree that ODDFRAME may use the details I send to respond to this enquiry. <a href="privacy.html">Privacy policy</a></label>
 <button>Prepare enquiry</button> <button type="reset">Clear</button><p id="out" aria-live="polite" style="margin-top:16px;white-space:pre-wrap"></p></form></section>
-<footer class="dark"><strong style="font-size:15vw;letter-spacing:-.06em">ODDFRAME.</strong><p style="margin:24px 0">Designed and developed by Aditya in Raipur, India. © <span id="yr">2026</span> ODDFRAME.</p><div class="row"><button id="replay">Replay intro</button><a class="btn" href="#home">Back to top</a></div><div class="legalbar" role="navigation" aria-label="Legal and support"><a href="privacy.html">Privacy policy</a><a href="cookies.html">Cookies & storage</a><a href="terms.html">Website terms</a><a href="refunds.html">Cancellations & refunds</a><a href="copyright.html">Copyright</a><a href="complaints.html">Contact & complaints</a></div></footer>
+</main><footer class="dark"><strong style="font-size:15vw;letter-spacing:-.06em">ODDFRAME.</strong><p style="margin:24px 0">Designed and developed by Aditya in Raipur, India. © <span id="yr">2026</span> ODDFRAME.</p><div class="row"><button id="replay">Replay intro</button><a class="btn" href="#home">Back to top</a></div><div class="legalbar" role="navigation" aria-label="Legal and support"><a href="legal.html">Legal &amp; support</a><a href="privacy.html">Privacy policy</a><a href="cookies.html">Cookies & storage</a><a href="terms.html">Website terms</a><a href="refunds.html">Cancellations & refunds</a><a href="copyright.html">Copyright</a><a href="complaints.html">Contact & complaints</a></div></footer>
 <script src="main.js"></script><script src="enquiry.js"></script></body></html>

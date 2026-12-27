@@ -24,3 +24,13 @@
 #out a{display:inline-block;margin:6px 0}
 :focus-visible{outline:3px solid #268cff;outline-offset:4px}
 @media(prefers-reduced-motion:no-preference){.appear{animation:entry .64s ease-out backwards;animation-delay:var(--delay,0s)}@keyframes entry{from{opacity:0;translate:0 35px}}}
+
+.jump{position:fixed;top:10px;left:10px;z-index:1000;background:#fff;color:#111;padding:16px;transform:translateY(-160%)}
+.jump:focus{transform:none}
+.policy h1{overflow-wrap:anywhere}
+.policies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:36px}
+.policies a{display:grid;align-content:start;gap:14px;padding:24px;background:#111;color:#fff;text-decoration:none}
+.policies strong{font-size:1.28em;line-height:1.1;color:#ff773d}
+.policies a:is(:hover,:focus-visible){background:#ff6523;color:#111}
+.policies a:is(:hover,:focus-visible) strong{color:inherit}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
