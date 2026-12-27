@@ -1,0 +1,26 @@
+@font-face{font-family:'Space Grotesk';src:url(media/SpaceGrotesk_400Regular.ttf);font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(media/SpaceGrotesk_700Bold.ttf);font-weight:700;font-display:swap}
+:root{--ink:#090909;--paper:#f7f7f2;--orange:#ff4b00}
+*{box-sizing:border-box}
+.legalbar{font:700 16px/1.4 'Space Grotesk',sans-serif;display:flex;flex-wrap:wrap;gap:0 24px;border-top:1px solid #777;margin-top:48px;padding:18px 0 50px}
+.legalbar a,.policy a{color:inherit;text-underline-offset:5px;overflow-wrap:anywhere}
+.legalbar a{display:flex;align-items:center;min-height:48px}
+.legalbar a:hover,.legalbar a[aria-current]{color:var(--orange)}
+.policy{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 'Space Grotesk',sans-serif}
+.policy header,.policy footer{background:var(--ink);color:var(--paper);padding:24px 6vw}
+.policy header{display:flex;align-items:center;justify-content:space-between;font-weight:700}
+.policy header a:first-child{font-size:clamp(20px,4vw,36px);text-decoration:none;letter-spacing:-.05em}
+.policy main{max-width:950px;margin:auto;padding:clamp(44px,7vw,92px) 6vw}
+.policy small{display:inline-block;background:var(--orange);padding:7px 12px;transform:rotate(-2deg);font:14px monospace}
+.policy h1{font-size:clamp(42px,8vw,94px);line-height:.98;letter-spacing:-.055em;margin:34px 0;text-transform:uppercase}
+.policy h2{font-size:1.4em;line-height:1.12;margin:38px 0 0;border-top:1px solid;padding-top:24px}
+.policy main>p:first-of-type{font-size:1.22em}
+.policy button{font:inherit;font-weight:bold;padding:12px 20px;border:none;background:var(--orange);cursor:pointer}
+.policy footer .legalbar{margin-top:20px;padding-bottom:10px}
+#form label{display:block;margin:16px 0}
+#form input[type=checkbox]{width:21px;height:21px;margin:0 8px 0 0;vertical-align:middle;accent-color:var(--orange)}
+#form a:not(.btn){color:inherit;text-decoration:underline}
+#out{overflow-wrap:anywhere}
+#out a{display:inline-block;margin:6px 0}
+:focus-visible{outline:3px solid #268cff;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.appear{animation:entry .64s ease-out backwards;animation-delay:var(--delay,0s)}@keyframes entry{from{opacity:0;translate:0 35px}}}
